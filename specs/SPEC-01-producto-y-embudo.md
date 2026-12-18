@@ -1,4 +1,4 @@
-# SPEC-01 · Producto y embudo
+# SPEC-01 · Producto y embudo (v2)
 
 ## Objetivo
 Convertir visitantes en prospectos calificados de AgenticOS mediante un diagnóstico de nivel de conciencia en IA, no mediante un formulario frío. La pieza central es la **escalera de valor**: cada persona entra en el escalón en el que está y ve el siguiente.
@@ -21,11 +21,19 @@ Convertir visitantes en prospectos calificados de AgenticOS mediante un diagnós
 - No se agenda sin datos de contacto válidos.
 - No se agenda sin diagnóstico completo.
 - Detalle técnico y candados: SPEC-08 (página) y SPEC-07 (backend).
+- La agenda vive solo en la página conect. La PWA y el kit de Muse no invitan a agendar (SPEC-06).
 
 ## Principios
 - Texto mínimo; video y diagnóstico hacen el trabajo.
 - Nada se publica ni se envía sin aprobación de Roger, pieza por pieza.
 - El diagnóstico mide conciencia de IA, **no** datos del negocio (eso va en la llamada).
+
+## Métricas del embudo (para saber si funciona)
+- % de visitantes que terminan el Video 1.
+- % que empiezan y % que terminan el diagnóstico.
+- % que envían su resultado (por canal).
+- % que agendan, y distribución por nivel.
+Sin backend solo se pueden medir con la analítica del hosting; con SPEC-07 quedan completas.
 
 ## Criterios de aceptación
 - Un visitante completa el diagnóstico en ≤ 3 minutos y entiende su nivel y su siguiente escalón sin ayuda.

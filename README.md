@@ -11,11 +11,12 @@ PWA oficial de AgenticOS para descubrir tu **nivel de conciencia en el uso de la
   - **Nivel 4 · Orquestador** — un ecosistema de agentes que se coordina y te reporta.
 - El avance se guarda en el dispositivo del visitante (puede salir y retomar donde iba).
 - Al terminar sugiere las **integraciones** recomendadas para su nivel y **3 casos de uso para automatizar**.
-- CTAs con deep links: descargar **Muse**, copiar el prompt del diagnóstico para hacerlo dentro de Muse, y enviar el resultado a AgenticOS por WhatsApp, Instagram (@agenticos.mx) o correo.
+- CTAs con deep links: descargar **Muse de Meta** (App Store / Google Play), copiar el prompt del diagnóstico para hacerlo dentro de Muse, y enviar el resultado a AgenticOS por WhatsApp, Instagram (@agenticos.mx) o correo.
+- El nivel se calcula por promedio de respuestas con candados (ver SPEC-02) y muestra el puntaje.
 
 ## Tecnología
 
-Página estática de un solo archivo (`index.html`, con los recursos integrados), instalable como PWA (manifest, theme color e iconos de la marca). Sin backend: ningún dato sale del dispositivo del visitante; el seguimiento ocurre cuando el visitante envía su resultado con los botones de la pantalla final.
+Sitio estático: `index.html`, `manifest.webmanifest`, `sw.js`, `icons/` y `fonts/`. Instalable como PWA y abre sin conexión. Sin backend y sin peticiones a terceros: ningún dato sale del dispositivo del visitante; el seguimiento ocurre cuando el visitante envía su resultado con los botones de la pantalla final.
 
 ## Marca
 
@@ -23,4 +24,4 @@ Branding oficial de AgenticOS: fondo `#070B0B`, verde `#2EF59B`, tipografías In
 
 ## Uso
 
-Sirve el archivo `index.html` desde cualquier hosting estático. En producción vive en el ecosistema de https://conect.agenticos.club/
+Sube la carpeta completa a cualquier hosting estático con HTTPS (el service worker no corre en http). Recomendado: `https://conect.agenticos.club/diagnostico/`, en el mismo dominio que la página del embudo (ver SPEC-08). En cada despliegue cambia `VERSION` en `sw.js`.

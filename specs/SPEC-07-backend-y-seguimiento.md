@@ -1,31 +1,47 @@
-# SPEC-07 · Backend y seguimiento (Fase 2)
+# SPEC-07 · Backend y seguimiento (Fase 2, v2)
 
 ## Estado actual
-La PWA (SPEC-03) no tiene backend: el avance vive en el dispositivo del visitante y el equipo se entera del resultado solo cuando el visitante lo envía (SPEC-06). Este SPEC define la fase siguiente.
+La PWA (SPEC-03) no tiene backend: el avance vive en el dispositivo y el equipo se entera del resultado solo cuando el visitante lo envía (SPEC-06).
 
 ## Objetivo
-Que cada diagnóstico iniciado y terminado quede registrado para el equipo, con aviso inmediato, sin depender de que el visitante envíe el mensaje.
+Que cada diagnóstico terminado quede registrado para el equipo, con aviso inmediato, sin depender de que el visitante envíe el mensaje.
 
-## Alcance propuesto
-- Mini-servicio en el **VPS de AgenticOS** (2.25.231.154, el mismo servidor de conect.agenticos.club), detrás de Caddy con HTTPS.
-- Endpoints mínimos:
-  - `POST /api/diagnostico/inicio` — crea un registro anónimo al empezar.
-  - `POST /api/diagnostico/avance` — guarda respuestas por paso (seguimiento en vivo).
-  - `POST /api/diagnostico/resultado` — guarda nivel final + nombre + canal de contacto si el visitante lo comparte.
-- Almacenamiento: base local (SQLite) en el VPS. Datos mínimos, sin contraseñas ni datos sensibles.
-- Aviso al equipo: resumen al WhatsApp de negocio (+52 984 316 3268) y/o correo (agenticosvibes@gmail.com) al completarse un diagnóstico: nombre, nivel y respuestas clave.
-- Tablero simple de seguimiento (solo lectura, acceso del equipo): diagnósticos por día, distribución por nivel, pendientes de contactar.
+## Decisión previa: reutilizar wacrm (recomendado) o servicio nuevo
+- **Opción A, recomendada:** registrar cada diagnóstico como contacto en **wacrm** (ya corre en el VPS con su base Supabase, contactos, etiquetas y WhatsApp conectado). Etiqueta `diagnostico-nivel-N`; el seguimiento y los avisos usan lo que wacrm ya tiene. Menos código y una sola base de prospectos.
+- Opción B: mini-servicio nuevo en el VPS con SQLite (lo que proponía v1). Más simple de aislar, pero duplica contactos y tablero.
 
-## Validación de candados (con backend)
-- El requisito «video completo visto» (SPEC-08) se puede validar del lado del servidor al confirmar una cita, no solo en el navegador.
+## Endpoint mínimo
+- `POST /api/diagnostico` — un solo envío al terminar (no por paso: guardar cada respuesta de un anónimo aporta poco y obliga a pedir consentimiento antes de la pregunta 1).
+- Cuerpo:
+```json
+{ "version": "v2", "respuestas": [3,3,3,1,1,3,3,3], "nivel": 2, "puntaje": 3.5,
+  "nombre": "Ana", "whatsapp": "+52...", "correo": "...", "consentimiento": true,
+  "origen": "pwa", "utm": { "source": "", "campaign": "" } }
+```
+- El servidor **recalcula el nivel** con las respuestas (no confía en el que manda el navegador).
 
-## Privacidad
-- Aviso de privacidad visible en la PWA antes de enviar datos.
-- Los datos son de Roger/AgenticOS; nada se comparte con terceros.
+## Seguridad y abuso
+- CORS solo desde el dominio de la PWA y de conect.
+- Límite de peticiones por IP (por ejemplo 5 por hora) y campo trampa contra bots.
+- El aviso al equipo se agrupa (por ejemplo un resumen cada 15 minutos) para que un ataque no llene el WhatsApp de negocio.
+- Enviar WhatsApp desde el servidor usa la API de Meta: fuera de la ventana de 24 h requiere plantillas aprobadas. El correo es el aviso por defecto.
+
+## Privacidad (México, LFPDPPP)
+- Aviso de privacidad visible antes de pedir WhatsApp o correo, con responsable, finalidad (dar seguimiento al diagnóstico) y forma de pedir la baja.
+- Casilla de consentimiento sin marcar por defecto.
+- Datos mínimos; nada se comparte con terceros.
+
+## Tablero
+Si se elige wacrm, el tablero es una vista filtrada por etiqueta de nivel. «Pendientes de contactar» puede crear tareas en AlianHub.
+
+## Validación de candados
+El requisito «video completo visto» (SPEC-08) se valida del lado del servidor al confirmar una cita.
 
 ## Fuera de alcance (por ahora)
-- CRM completo, campañas automáticas, pagos.
+CRM nuevo, campañas automáticas, pagos, notificaciones push.
 
 ## Criterios de aceptación
-- Un diagnóstico completado en la PWA aparece en el tablero y dispara el aviso al equipo en menos de 1 minuto.
+- Un diagnóstico completado aparece en el tablero y el equipo recibe aviso en menos de 1 minuto (o en el siguiente resumen si se agrupan).
+- Un envío con nivel manipulado se guarda con el nivel recalculado.
+- 20 envíos seguidos desde la misma IP: solo se aceptan los que permite el límite.
 - La PWA sigue funcionando sin backend (modo degradado: solo envío por SPEC-06).
