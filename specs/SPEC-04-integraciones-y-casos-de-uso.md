@@ -18,3 +18,8 @@ Al terminar el diagnóstico (SPEC-02), primero se muestran las **integraciones s
 ## Criterios de aceptación
 - El contenido mostrado coincide exactamente con el nivel calculado.
 - Las tarjetas son texto corto: nombre + para qué, sin párrafos largos.
+
+## Notas de valor (v2)
+- Los casos de uso son lo que más aporta: hablan del día a día del prospecto. Conviene que cada uno diga cuánto tiempo devuelve (por ejemplo «2 horas a la semana») cuando haya datos reales de clientes.
+- Nivel 1 recomienda Muse como primera integración: depende de que Muse esté disponible en el país del visitante (SPEC-03). Si no lo está, la segunda tarjeta (tu correo) queda como única ruta.
+- Nivel 4 menciona Hermes y un VPS propio: son herramientas internas de AgenticOS. Para un prospecto, decir qué hacen («un coordinador de agentes», «tu propio servidor») pesa más que el nombre.
