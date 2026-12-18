@@ -10,6 +10,7 @@
 - [SPEC-06 · Comunicación y deep links](SPEC-06-comunicacion-y-deep-links.md) — canales oficiales (los mismos en PWA y Muse), plantilla y CTAs.
 - [SPEC-07 · Backend y seguimiento](SPEC-07-backend-y-seguimiento.md) — Fase 2: registro, seguridad, privacidad y opción de usar wacrm.
 - [SPEC-08 · Página conect: videos y covers](SPEC-08-pagina-conect-videos-y-covers.md) — videos por sección, covers, candados y dónde vive la PWA.
+- [SPEC-09 · Arquitectura del ecosistema y metodología](SPEC-09-arquitectura-ecosistema-y-metodologia.md) — pilares del producto, MCP + Sentinel, ciclo 10-80-10, taller de 90 minutos y Escalera de Valor comercial.
 
 ## Cambios de v1 a v2
 - Muse apunta a Muse de Meta (App Store / Google Play), no a muse.ai.
