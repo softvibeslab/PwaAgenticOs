@@ -22,7 +22,7 @@ El nombre es obligatorio: sin nombre no se activa ningún botón de envío.
 
 ## CTAs de Muse
 - Descargar Muse (Muse de Meta): App Store `https://apps.apple.com/app/6760173601`; Android: Google Play (ficha directa por confirmar). Nunca muse.ai, que es otra empresa.
-- Diagnóstico en Muse: copiar el prompt de SPEC-05 y abrir la tienda, con confirmación visual de copiado.
+- Diagnóstico en Muse: «Enviar el prompt a Muse» comparte el prompt de SPEC-05 con el menú del sistema para que llegue al chat de Muse; también lo copia. Sin menú para compartir, abre la tienda.
 
 ## Reglas
 - Todo mensaje saliente a prospectos sigue el formato de Roger: párrafos separados con saltos de línea y cada enlace en su propia línea.

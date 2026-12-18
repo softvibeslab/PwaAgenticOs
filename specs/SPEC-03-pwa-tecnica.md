@@ -31,7 +31,7 @@ Por qué ya no es «un solo archivo»: un manifest incrustado como data URI no p
 10. Integraciones sugeridas según nivel (SPEC-04).
 11. 3 casos de uso según nivel (SPEC-04).
 12. Envío del resultado (SPEC-06). **El nombre es obligatorio**: sin nombre, los botones de envío quedan desactivados y se explica por qué.
-Muse: copiar el prompt (SPEC-05) y abrir la tienda de apps según el dispositivo.
+Muse: «Enviar el prompt a Muse» abre el menú para compartir del sistema con el prompt; el visitante elige Muse y el texto llega a su chat.
 
 ## Estado en el dispositivo
 - `localStorage` con clave `diagnostico-agenticos-v2`: respuestas, nivel, puntaje, candado, nombre y pantalla actual.
@@ -43,7 +43,8 @@ Muse: copiar el prompt (SPEC-05) y abrir la tienda de apps según el dispositivo
   - iPhone, iPad y escritorio: `https://apps.apple.com/app/6760173601`
   - Android: búsqueda en Google Play «Muse from Meta» hasta confirmar la ficha directa.
   - Muse no está disponible en todos los países: la pantalla lo dice y ofrece hacer el diagnóstico en la PWA.
-- «Copiar el prompt y abrir Muse»: copia y abre en el mismo toque (si se abre después de una promesa, iPhone bloquea la ventana).
+- «Enviar el prompt a Muse»: abre el menú para compartir del sistema (Web Share API) con el prompt como texto y lo copia al portapapeles como respaldo. Si el visitante cancela, se le recuerda descargar Muse. Sin menú para compartir (escritorio), copia el prompt y abre la tienda.
+  - Una página web no puede saber si Muse está instalada ni abrir su chat directo: Meta no publica un enlace para eso. El menú para compartir es la vía más corta (un toque más). Si Meta publica un enlace de app o el nombre del paquete de Android, se puede saltar el menú.
 - Envío de resultado: WhatsApp / Instagram / correo (SPEC-06).
 
 ## Criterios de aceptación

@@ -1,7 +1,7 @@
 # SPEC-05 · Prompt del diagnóstico para Muse (v2)
 
 ## Propósito
-Ruta alterna del diagnóstico: el prospecto descarga **Muse (de Meta)**, pega este prompt y su propio Muse conduce el diagnóstico (SPEC-02) en conversación. Es el contenido del kit entregable y del botón «Copiar el prompt y abrir Muse» de la PWA (SPEC-03).
+Ruta alterna del diagnóstico: el prospecto descarga **Muse (de Meta)**, pega este prompt y su propio Muse conduce el diagnóstico (SPEC-02) en conversación. Es el contenido del kit entregable y del botón «Enviar el prompt a Muse» de la PWA (SPEC-03).
 
 ## Reglas del prompt
 - Una pregunta a la vez, tono conversacional y breve.
@@ -9,7 +9,7 @@ Ruta alterna del diagnóstico: el prospecto descarga **Muse (de Meta)**, pega es
 - Sin vender nada durante el diagnóstico.
 - El cálculo es **el mismo** que el de la PWA (SPEC-02): promedio, pregunta 8 a la mitad, redondeo hacia abajo y candados.
 - Pide el nombre antes del mensaje final, para que no salga «[mi nombre]» sin llenar.
-- Canales de envío iguales a los de la PWA (SPEC-06): WhatsApp, Instagram y correo.
+- Canales de envío iguales a los de la PWA (SPEC-06): WhatsApp, Instagram y correo, escritos sin enlaces para que Muse no muestre tarjetas de vista previa al recibir el prompt.
 
 ## Fuente única
 El texto vive en `index.html` (constante `PROMPT`). Esta spec lo copia; si cambia uno, se cambia el otro en el mismo commit.
@@ -28,7 +28,7 @@ El texto vive en `index.html` (constante `PROMPT`). Esta spec lo copia; si cambi
 >
 > Al terminar, calcula mi nivel así: cada respuesta vale A=1, B=2, C=3, D=4 (si respondo con mis palabras, asígnale la letra más parecida). Saca el promedio de las 8 respuestas, pero la pregunta 8 cuenta la mitad. Mi nivel es ese promedio redondeado hacia abajo, con dos reglas: solo puedo estar en Nivel 3 o más si en la pregunta 4 o en la 5 respondí C o D; y solo puedo estar en Nivel 4 si en la pregunta 7 respondí D. Si una regla me bajó de nivel, o si mi promedio quedó a medio punto o menos del siguiente nivel, dime qué me falta para subir. Preséntame mi resultado así: el número y nombre de mi nivel, 2-3 líneas de qué significa, y cuál es mi siguiente escalón. Los niveles son: Nivel 1 «El Oráculo» — le preguntas a la IA y copias respuestas; Nivel 2 «Contexto» — la IA trabaja con tu información y tus preguntas ya son sofisticadas, pero nada se automatiza; Nivel 3 «Operador» — ya tienes workflows, integraciones y tareas automatizadas, la IA ejecuta; Nivel 4 «Orquestador» — manejas un ecosistema de agentes que se coordinan y te reportan.
 >
-> Antes del mensaje final, pregúntame mi nombre si no lo sé. Al final, dame este mensaje LISTO PARA COPIAR, con mi nombre y mi nivel ya llenados: «Hola, soy [mi nombre]. Hice el diagnóstico de AgenticOS y estoy en el Nivel [número] — [nombre del nivel].» Y dime que se lo envíe al equipo de AgenticOS por WhatsApp (https://wa.me/529843163268), por DM de Instagram a @agenticos.mx (https://ig.me/m/agenticos.mx) o por correo a agenticosvibes@gmail.com.
+> Antes del mensaje final, pregúntame mi nombre si no lo sé. Al final, dame este mensaje LISTO PARA COPIAR, con mi nombre y mi nivel ya llenados: «Hola, soy [mi nombre]. Hice el diagnóstico de AgenticOS y estoy en el Nivel [número] — [nombre del nivel].» Y dime que se lo envíe al equipo de AgenticOS por WhatsApp al +52 984 316 3268, por DM de Instagram a @agenticos.mx o por correo a agenticosvibes@gmail.com.
 
 ## Criterios de aceptación
 - El prompt pegado en un Muse nuevo produce el diagnóstico completo sin instrucciones adicionales.

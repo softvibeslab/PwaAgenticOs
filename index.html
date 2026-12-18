@@ -385,10 +385,10 @@
       <!-- Pantalla Muse -->
       <section class="screen" id="screen-claude" aria-label="Diagnóstico en Muse">
         <h2 class="sec-title">Haz el diagnóstico en Muse</h2>
-        <p class="sec-sub">La otra ruta: conversa el diagnóstico con Muse, la app de Meta. Copia el prompt, pégalo en un chat nuevo y responde las 8 preguntas ahí.</p>
-        <p class="fineprint" style="margin-top:0">Muse se descarga desde la App Store o Google Play. Si no aparece en tu país, haz el diagnóstico aquí mismo.</p>
+        <p class="sec-sub">La otra ruta: conversa el diagnóstico con Muse, la app de Meta. Toca el botón, elige Muse en el menú para compartir y el prompt llega a su chat. Ahí respondes las 8 preguntas.</p>
+        <p class="fineprint" style="margin-top:0">Si Muse no aparece en el menú, descárgala con el botón de abajo. El prompt también queda copiado para pegarlo a mano. Si Muse no está disponible en tu país, haz el diagnóstico aquí mismo.</p>
         <div class="btn-row" style="margin-top:0">
-          <button class="btn btn-primary" id="btnCopyPrompt" type="button">Copiar el prompt y abrir Muse</button>
+          <button class="btn btn-primary" id="btnCopyPrompt" type="button">Enviar el prompt a Muse</button>
           <a class="btn btn-ghost" id="museDownload" href="https://apps.apple.com/app/6760173601" target="_blank" rel="noopener">Descargar Muse</a>
         </div>
         <div class="prompt-box" id="promptPreview" aria-label="Vista previa del prompt"></div>
@@ -514,7 +514,7 @@
 "",
 "Al terminar, calcula mi nivel así: cada respuesta vale A=1, B=2, C=3, D=4 (si respondo con mis palabras, asígnale la letra más parecida). Saca el promedio de las 8 respuestas, pero la pregunta 8 cuenta la mitad. Mi nivel es ese promedio redondeado hacia abajo, con dos reglas: solo puedo estar en Nivel 3 o más si en la pregunta 4 o en la 5 respondí C o D; y solo puedo estar en Nivel 4 si en la pregunta 7 respondí D. Si una regla me bajó de nivel, o si mi promedio quedó a medio punto o menos del siguiente nivel, dime qué me falta para subir. Preséntame mi resultado así: el número y nombre de mi nivel, 2-3 líneas de qué significa, y cuál es mi siguiente escalón. Los niveles son: Nivel 1 «El Oráculo» — le preguntas a la IA y copias respuestas; Nivel 2 «Contexto» — la IA trabaja con tu información y tus preguntas ya son sofisticadas, pero nada se automatiza; Nivel 3 «Operador» — ya tienes workflows, integraciones y tareas automatizadas, la IA ejecuta; Nivel 4 «Orquestador» — manejas un ecosistema de agentes que se coordinan y te reportan.",
 "",
-"Antes del mensaje final, pregúntame mi nombre si no lo sé. Al final, dame este mensaje LISTO PARA COPIAR, con mi nombre y mi nivel ya llenados: «Hola, soy [mi nombre]. Hice el diagnóstico de AgenticOS y estoy en el Nivel [número] — [nombre del nivel].» Y dime que se lo envíe al equipo de AgenticOS por WhatsApp (https://wa.me/529843163268), por DM de Instagram a @agenticos.mx (https://ig.me/m/agenticos.mx) o por correo a agenticosvibes@gmail.com."
+"Antes del mensaje final, pregúntame mi nombre si no lo sé. Al final, dame este mensaje LISTO PARA COPIAR, con mi nombre y mi nivel ya llenados: «Hola, soy [mi nombre]. Hice el diagnóstico de AgenticOS y estoy en el Nivel [número] — [nombre del nivel].» Y dime que se lo envíe al equipo de AgenticOS por WhatsApp al +52 984 316 3268, por DM de Instagram a @agenticos.mx o por correo a agenticosvibes@gmail.com."
       ].join("\n");
 
       /* ============ Estado (guardado en el dispositivo) ============ */
@@ -838,8 +838,24 @@
         return MUSE.ios;
       }
       document.getElementById("museDownload").href = museLink();
+      /* Enviar el prompt a Muse.
+         Con el menú para compartir del sistema (Web Share), el visitante elige Muse y el texto
+         llega directo a su chat. Una página web no puede saber si Muse está instalada ni abrir
+         su chat sin ese menú, porque Meta no publica un enlace para eso.
+         Sin menú para compartir (escritorio): se copia el prompt y se abre la tienda. */
       document.getElementById("btnCopyPrompt").addEventListener("click", function(){
         copyText(PROMPT);
+        if(navigator.share){
+          toast("Elige Muse en el menú. El prompt también quedó copiado.");
+          navigator.share({ text: PROMPT }).catch(function(err){
+            if(err && err.name === "AbortError"){
+              toast("No se envió. Si no tienes Muse, descárgala abajo; el prompt quedó copiado.");
+            } else {
+              window.open(museLink(), "_blank", "noopener");
+            }
+          });
+          return;
+        }
         window.open(museLink(), "_blank", "noopener");
         toast("Prompt copiado. Pégalo en un chat nuevo de Muse.");
       });
