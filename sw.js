@@ -1,6 +1,6 @@
 /* Service worker del Diagnóstico AgenticOS.
    Guarda la app para que abra sin conexión. Cambia VERSION en cada despliegue. */
-var VERSION = "diag-v2-2026-12-18";
+var VERSION = "diag-v2-2026-12-18b";
 var PRECACHE = [
   "./", "index.html", "manifest.webmanifest",
   "fonts/fonts.css", "fonts/inter-latin.woff2", "fonts/inter-tight-latin.woff2",
